@@ -46,22 +46,26 @@ export default function HomePage() {
 
   return (
     <main
-      className={`${josefin.className} min-h-screen bg-[#FAF7F1] relative overflow-hidden flex items-center justify-center px-4 py-10 sm:py-14`}
+      className={`${josefin.className} min-h-screen w-screen relative overflow-y-auto flex items-start justify-center px-4 pt-12 pb-10 sm:items-center sm:py-24`}
+      style={{
+        background:
+          "linear-gradient(135deg, #6793AC 0%, #114AB1 50%, #E4580B 100%)",
+      }}
     >
       {/* ambient background glow */}
-      <div className="pointer-events-none absolute -top-32 -left-24 h-72 w-72 rounded-full bg-emerald-200/40 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -right-24 h-72 w-72 rounded-full bg-rose-200/40 blur-3xl" />
+      <div className="pointer-events-none absolute -top-32 -left-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -right-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
 
       <div className="w-full max-w-lg space-y-6 relative">
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-[#1C1B29]/50 uppercase mb-1">
+          <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-white/70 uppercase mb-1">
             <span>⚖️</span> Practice arena
           </div>
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#1C1B29]">
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white drop-shadow-sm">
             Debate Me
           </h1>
-          <p className="text-[#1C1B29]/60 text-sm sm:text-base font-light">
+          <p className="text-white/80 text-sm sm:text-base font-light">
             Pick a side. Sharpen your argument. Take on an AI opponent.
           </p>
         </div>
@@ -73,8 +77,8 @@ export default function HomePage() {
               <div
                 className={`h-1.5 rounded-full transition-all duration-300 ${
                   i < stepsDone
-                    ? "w-8 bg-[#1C1B29]"
-                    : "w-4 bg-[#1C1B29]/15"
+                    ? "w-8 bg-white"
+                    : "w-4 bg-white/25"
                 }`}
               />
             </div>
@@ -82,7 +86,7 @@ export default function HomePage() {
         </div>
 
         {/* Card */}
-        <div className="bg-white/90 backdrop-blur rounded-3xl shadow-xl shadow-black/5 border border-black/5 p-5 sm:p-7 space-y-6">
+        <div className="bg-white/90 backdrop-blur rounded-3xl shadow-xl shadow-black/20 border border-white/20 p-5 sm:p-7 space-y-6">
           {/* Topic input */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
@@ -101,7 +105,7 @@ export default function HomePage() {
               placeholder="What should we debate?"
               className="w-full px-4 py-3.5 rounded-2xl border-2 border-[#1C1B29]/10 text-sm sm:text-base
                          placeholder:text-[#1C1B29]/30 focus:outline-none focus:ring-4
-                         focus:ring-emerald-100 focus:border-emerald-300 transition-all duration-200"
+                         focus:ring-[#114AB1]/20 focus:border-[#114AB1]/50 transition-all duration-200"
             />
           </div>
 
@@ -202,11 +206,11 @@ export default function HomePage() {
               canStart ? "opacity-100" : "opacity-0 h-0 overflow-hidden"
             }`}
           >
-            You'll argue{" "}
-            <span className="font-semibold">
-              {stance === "for" ? "FOR" : "AGAINST"}
-            </span>{" "}
-            "{trimmedTopic}" against a{" "}
+            You&apos;ll argue{" "}
+              <span className="font-semibold">
+                {stance === "for" ? "FOR" : "AGAINST"}
+              </span>{" "}
+              &ldquo;{trimmedTopic}&rdquo; against a{" "}
             <span className="font-semibold">
               {difficulty === "gentle" ? "Gentle" : "Ruthless"}
             </span>{" "}
@@ -221,8 +225,8 @@ export default function HomePage() {
           className={`w-full rounded-2xl py-4 text-base font-semibold tracking-wide transition-all duration-200
                       active:scale-95 ${
                         canStart
-                          ? "bg-[#1C1B29] text-white shadow-lg shadow-black/10 hover:bg-[#2a2940] hover:-translate-y-0.5"
-                          : "bg-[#1C1B29]/10 text-[#1C1B29]/30 cursor-not-allowed"
+                          ? "bg-[#1C1B29] text-white shadow-lg shadow-black/20 hover:bg-[#2a2940] hover:-translate-y-0.5"
+                          : "bg-white/30 text-white/40 cursor-not-allowed"
                       }`}
         >
           {canStart ? "Start Debate →" : "Pick a topic and stance to begin"}

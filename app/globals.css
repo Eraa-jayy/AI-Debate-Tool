@@ -4,47 +4,16 @@
 
 @layer base {
   body {
-    @apply bg-gray-50 text-gray-900 antialiased;
+    @apply antialiased;
   }
 }
 
 @layer components {
   .chat-bubble-user {
-    @apply bg-user text-white rounded-2xl rounded-br-sm px-4 py-3 max-w-[80%];
+    @apply bg-[#1C1B29] text-white rounded-2xl rounded-br-sm px-4 py-3 max-w-[80%];
   }
 
   .chat-bubble-ai {
-    @apply bg-ai-light text-gray-900 border border-purple-100 rounded-2xl rounded-bl-sm px-4 py-3 max-w-[80%];
-  }
-
-  .topic-chip {
-    @apply px-4 py-2 rounded-full border border-gray-200 bg-white text-sm font-medium
-           text-gray-700 cursor-pointer transition-all duration-200
-           hover:border-ai hover:text-ai hover:bg-ai-light
-           focus:outline-none focus:ring-2 focus:ring-ai focus:ring-offset-1;
-  }
-
-  .topic-chip-selected {
-    @apply border-ai bg-ai-light text-ai ring-2 ring-ai ring-offset-1;
-  }
-
-  .stance-btn {
-    @apply flex-1 py-3 px-6 rounded-xl font-semibold text-sm transition-all duration-200
-           focus:outline-none focus:ring-2 focus:ring-offset-2;
-  }
-
-  .stance-btn-for {
-    @apply bg-emerald-500 text-white hover:bg-emerald-600 focus:ring-emerald-400;
-  }
-
-  .stance-btn-against {
-    @apply bg-rose-500 text-white hover:bg-rose-600 focus:ring-rose-400;
-  }
-
-  .primary-btn {
-    @apply w-full py-3 px-6 rounded-xl bg-gray-900 text-white font-semibold text-sm
-           transition-all duration-200 hover:bg-gray-800
-           focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2
-           disabled:opacity-40 disabled:cursor-not-allowed;
+    @apply bg-white/90 backdrop-blur text-[#1C1B29] border border-white/20 rounded-2xl rounded-bl-sm px-4 py-3 max-w-[80%] shadow-lg shadow-black/10;
   }
 }

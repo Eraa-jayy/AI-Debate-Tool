@@ -2,9 +2,15 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
+import { Josefin_Sans } from "next/font/google";
 import ChatBubble from "@/components/ChatBubble";
 import LoadingDots from "@/components/LoadingDots";
 
+const josefin = Josefin_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-josefin",
+});
 
 interface Message {
   role: "user" | "assistant";
@@ -24,25 +30,26 @@ export default function DebateContent() {
   const [loading, setLoading] = useState(false);
 
   const [initialized, setInitialized] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const scrollToBottom = useCallback(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const el = scrollContainerRef.current;
+    if (el) {
+      el.scrollTop = el.scrollHeight;
+    }
   }, []);
 
   useEffect(() => {
     scrollToBottom();
   }, [messages, loading, scrollToBottom]);
 
-  // Refocus input after AI finishes responding
   useEffect(() => {
     if (!loading) {
       inputRef.current?.focus();
     }
   }, [loading]);
 
-  // Generate opening argument on mount
   useEffect(() => {
     if (initialized) return;
     setInitialized(true);
@@ -156,13 +163,22 @@ export default function DebateContent() {
   const debateFinished = exchangeCount >= MAX_ROUNDS;
 
   return (
-    <div className="flex flex-col h-screen">
-      {/* Header */}
-      <header className="shrink-0 border-b border-gray-100 bg-white px-4 py-3">
-        <div className="max-w-2xl mx-auto flex items-center justify-between">
+    <main
+      className={`${josefin.className} h-screen w-screen relative overflow-hidden flex flex-col`}
+      style={{
+        background:
+          "linear-gradient(135deg, #6793AC 0%, #114AB1 50%, #E4580B 100%)",
+      }}
+    >
+      <div className="pointer-events-none absolute -top-32 -left-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-32 -right-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
+
+      {/* Status bar */}
+      <div className="shrink-0 px-4 pt-6 pb-3">
+        <div className="max-w-2xl mx-auto bg-white/90 backdrop-blur rounded-3xl shadow-xl shadow-black/20 border border-white/20 px-5 py-3">
           <div className="min-w-0">
-            <h1 className="text-sm font-bold text-gray-900 truncate">{topic}</h1>
-            <div className="flex gap-3 text-xs text-gray-400 mt-0.5">
+            <h1 className="text-sm font-bold text-[#1C1B29] truncate">{topic}</h1>
+            <div className="flex gap-3 text-xs text-[#1C1B29]/50 mt-0.5">
               <span>
                 You:{" "}
                 <span className="font-medium text-emerald-600">
@@ -187,17 +203,11 @@ export default function DebateContent() {
               </span>
             </div>
           </div>
-          <a
-            href="/"
-            className="text-xs text-gray-400 hover:text-gray-600 transition ml-4 shrink-0"
-          >
-            New debate
-          </a>
         </div>
-      </header>
+      </div>
 
       {/* Chat area */}
-      <div className="flex-1 overflow-y-auto px-4 py-6">
+      <div ref={scrollContainerRef} className="flex-1 overflow-y-auto px-4 py-4">
         <div className="max-w-2xl mx-auto space-y-4">
           {messages.map((msg, i) => (
             <ChatBubble key={i} role={msg.role} content={msg.content} />
@@ -205,14 +215,12 @@ export default function DebateContent() {
           {loading && (messages.length === 0 || messages[messages.length - 1].role === "user") && (
             <LoadingDots />
           )}
-          <div ref={messagesEndRef} />
         </div>
       </div>
 
       {/* Input area */}
-      <div className="shrink-0 border-t border-gray-100 bg-white px-4 py-3">
-        <div className="max-w-2xl mx-auto space-y-2">
-
+      <div className="shrink-0 px-4 pb-6 pt-3">
+        <div className="max-w-2xl mx-auto bg-white/90 backdrop-blur rounded-3xl shadow-xl shadow-black/20 border border-white/20 px-5 py-3">
           <div className="flex gap-2">
             <input
               ref={inputRef}
@@ -222,23 +230,23 @@ export default function DebateContent() {
               onKeyDown={handleKeyDown}
               placeholder="Type your argument..."
               disabled={loading || debateFinished}
-              className="flex-1 px-4 py-3 rounded-xl border border-gray-200 text-sm
-                         placeholder:text-gray-400 focus:outline-none focus:ring-2
-                         focus:ring-ai focus:border-transparent transition disabled:opacity-50"
+              className="flex-1 px-4 py-3 rounded-2xl border-2 border-[#1C1B29]/10 text-sm
+                         placeholder:text-[#1C1B29]/30 focus:outline-none focus:ring-4
+                         focus:ring-[#114AB1]/20 focus:border-[#114AB1]/50 transition-all duration-200
+                         text-[#1C1B29] disabled:opacity-50"
             />
             <button
               onClick={handleSend}
               disabled={!input.trim() || loading || debateFinished}
-              className="px-5 py-3 rounded-xl bg-gray-900 text-white text-sm font-semibold
-                         hover:bg-gray-800 transition disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-5 py-3 rounded-2xl bg-[#1C1B29] text-white text-sm font-semibold
+                         hover:bg-[#2a2940] transition-all duration-200 active:scale-95
+                         disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Send
             </button>
           </div>
         </div>
       </div>
-
-
-    </div>
+    </main>
   );
 }
