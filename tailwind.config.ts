@@ -9,7 +9,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: [
-          "var(--font-josefin)",
+          "var(--font-google-sans)",
           "system-ui",
           "-apple-system",
           "BlinkMacSystemFont",
@@ -19,15 +19,20 @@ const config: Config = {
         ],
       },
       colors: {
-        user: {
-          light: "#e0f2fe",
-          DEFAULT: "#0284c7",
-          dark: "#0369a1",
+        primary: {
+          DEFAULT: "#1a2238",
+          light: "#9daaf2",
+          dark: "#111729",
         },
-        ai: {
-          light: "#f3e8ff",
-          DEFAULT: "#7c3aed",
-          dark: "#6d28d9",
+        accent: {
+          DEFAULT: "#ff6a3d",
+          hover: "#e85a30",
+          light: "#ff8a65",
+        },
+        highlight: {
+          DEFAULT: "#f4db7d",
+          light: "#f7e8a8",
+          dark: "#e0c55a",
         },
       },
       keyframes: {

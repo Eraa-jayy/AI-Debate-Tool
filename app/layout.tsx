@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Josefin_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const josefin = Josefin_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-josefin",
+  variable: "--font-google-sans",
 });
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`min-h-screen ${josefin.variable}`}>
+      <body className={`h-screen w-screen overflow-hidden ${inter.variable}`}>
         {children}
       </body>
     </html>

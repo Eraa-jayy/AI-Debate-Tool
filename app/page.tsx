@@ -2,13 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Josefin_Sans } from "next/font/google";
-
-const josefin = Josefin_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-josefin",
-});
 
 const SUGGESTED_TOPICS = [
   { label: "Remote work vs office work", emoji: "🏠" },
@@ -30,10 +23,6 @@ export default function HomePage() {
   const trimmedTopic = topic.trim();
   const canStart = trimmedTopic.length > 0 && stance !== null;
 
-  const stepsDone = [trimmedTopic.length > 0, stance !== null, true].filter(
-    Boolean
-  ).length;
-
   function handleStart() {
     if (!canStart) return;
     const params = new URLSearchParams({
@@ -45,192 +34,192 @@ export default function HomePage() {
   }
 
   return (
-    <main
-      className={`${josefin.className} min-h-screen w-screen relative overflow-y-auto flex items-start justify-center px-4 pt-12 pb-10 sm:items-center sm:py-24`}
-      style={{
-        background:
-          "linear-gradient(135deg, #6793AC 0%, #114AB1 50%, #E4580B 100%)",
-      }}
-    >
-      {/* ambient background glow */}
-      <div className="pointer-events-none absolute -top-32 -left-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -right-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
+    <main className="bg-app h-screen w-full relative overflow-hidden flex items-center justify-center px-4 py-6">
+      {/* ambient background accents */}
+      <div className="pointer-events-none absolute -top-40 -left-32 h-[500px] w-[500px] rounded-full bg-primary-light/8 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-40 -right-32 h-[500px] w-[500px] rounded-full bg-accent/6 blur-[120px]" />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-highlight/4 blur-[150px]" />
 
-      <div className="w-full max-w-lg space-y-6 relative">
-        {/* Header */}
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-white/70 uppercase mb-1">
-            <span>⚖️</span> Practice arena
+      {/* main container */}
+      <div className="w-full max-w-5xl relative flex flex-col lg:flex-row items-center lg:items-stretch gap-8 lg:gap-12">
+
+        {/* LEFT — branding panel */}
+        <div className="flex-1 flex flex-col justify-center text-center lg:text-left space-y-6 lg:pr-6">
+          <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-primary-light/60 uppercase lg:justify-start justify-center">
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent" />
+            Practice Arena
           </div>
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white drop-shadow-sm">
-            Debate Me
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-tight">
+            Debate
+            <br className="hidden sm:block" />
+            <span className="text-primary-light">Me</span>
           </h1>
-          <p className="text-white/80 text-sm sm:text-base font-light">
-            Pick a side. Sharpen your argument. Take on an AI opponent.
+          <p className="text-white/60 text-base sm:text-lg font-light max-w-md mx-auto lg:mx-0 leading-relaxed">
+            Pick a side. Sharpen your argument.
+            <br />
+            Take on an AI opponent.
           </p>
-        </div>
 
-        {/* Progress indicator */}
-        <div className="flex items-center justify-center gap-2">
-          {["Topic", "Stance", "Difficulty"].map((label, i) => (
-            <div key={label} className="flex items-center gap-2">
-              <div
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  i < stepsDone
-                    ? "w-8 bg-white"
-                    : "w-4 bg-white/25"
-                }`}
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* Card */}
-        <div className="bg-white/90 backdrop-blur rounded-3xl shadow-xl shadow-black/20 border border-white/20 p-5 sm:p-7 space-y-6">
-          {/* Topic input */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#1C1B29]/40">
-                1 · Topic
-              </label>
-              <span className="text-[11px] text-[#1C1B29]/30 tabular-nums">
-                {trimmedTopic.length}/100
-              </span>
-            </div>
-            <input
-              type="text"
-              value={topic}
-              maxLength={100}
-              onChange={(e) => setTopic(e.target.value)}
-              placeholder="What should we debate?"
-              className="w-full px-4 py-3.5 rounded-2xl border-2 border-[#1C1B29]/10 text-sm sm:text-base
-                         placeholder:text-[#1C1B29]/30 focus:outline-none focus:ring-4
-                         focus:ring-[#114AB1]/20 focus:border-[#114AB1]/50 transition-all duration-200"
-            />
-          </div>
-
-          {/* Suggestion chips */}
-          <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 snap-x snap-mandatory sm:flex-wrap sm:overflow-visible">
-            {SUGGESTED_TOPICS.map((t) => (
-              <button
-                key={t.label}
-                onClick={() => setTopic(t.label)}
-                className={`shrink-0 snap-start whitespace-nowrap rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium
-                            border transition-all duration-200 active:scale-95 ${
-                              topic === t.label
-                                ? "bg-[#1C1B29] text-white border-[#1C1B29] shadow-md"
-                                : "bg-white text-[#1C1B29]/60 border-[#1C1B29]/10 hover:border-[#1C1B29]/30"
-                            }`}
+          {/* feature pills */}
+          <div className="flex flex-wrap gap-2.5 justify-center lg:justify-start pt-1">
+            {["Real-time streaming", "Adaptive difficulty", "6-round bouts"].map((f) => (
+              <span
+                key={f}
+                className="px-4 py-2 rounded-full text-xs font-medium bg-white/5 text-white/50 border border-white/8"
               >
-                <span className="mr-1">{t.emoji}</span>
-                {t.label}
-              </button>
+                {f}
+              </span>
             ))}
           </div>
+        </div>
 
-          {/* Stance selector */}
-          <div className="space-y-2">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#1C1B29]/40">
-              2 · Your stance
-            </label>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                onClick={() => setStance("for")}
-                className={`group rounded-2xl px-3 py-4 border-2 transition-all duration-200 active:scale-95 ${
-                  stance === "for"
-                    ? "bg-emerald-50 border-emerald-400 shadow-md scale-[1.02]"
-                    : "bg-white border-[#1C1B29]/10 opacity-60 hover:opacity-100"
-                }`}
-              >
-                <div className="text-xl mb-1">🟢</div>
-                <div
-                  className={`text-sm font-semibold ${
-                    stance === "for" ? "text-emerald-700" : "text-[#1C1B29]/70"
+        {/* RIGHT — form card */}
+        <div className="flex-1 w-full max-w-md">
+          <div className="card-glass p-6 sm:p-7 space-y-5 max-h-[calc(100vh-3rem)] overflow-y-auto">
+
+            {/* Topic */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="label-field">
+                  1 · Topic
+                </label>
+                <span className="text-[11px] text-primary/25 tabular-nums">
+                  {trimmedTopic.length}/100
+                </span>
+              </div>
+              <input
+                type="text"
+                value={topic}
+                maxLength={100}
+                onChange={(e) => setTopic(e.target.value)}
+                placeholder="What should we debate?"
+                className="input-field"
+              />
+            </div>
+
+            {/* Suggestion chips */}
+            <div className="flex gap-2 overflow-x-auto hide-scrollbar pb-1 -mx-1 px-1 snap-x snap-mandatory">
+              {SUGGESTED_TOPICS.map((t) => (
+                <button
+                  key={t.label}
+                  onClick={() => setTopic(t.label)}
+                  className={`shrink-0 snap-start whitespace-nowrap rounded-full px-4 py-2 text-xs sm:text-sm font-medium
+                              border transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-light/20 ${
+                                topic === t.label
+                                  ? "bg-primary text-white border-primary shadow-md"
+                                  : "bg-white text-primary/60 border-primary/10 hover:border-primary/25 hover:text-primary/80"
+                              }`}
+                >
+                  <span className="mr-1">{t.emoji}</span>
+                  {t.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Stance */}
+            <div className="space-y-2">
+              <label className="label-field">
+                2 · Your stance
+              </label>
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setStance("for")}
+                  className={`flex-1 rounded-2xl px-3 py-3.5 border-2 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-light/20 flex items-center justify-center gap-2 ${
+                    stance === "for"
+                      ? "bg-primary-light/15 border-primary-light shadow-md scale-[1.02]"
+                      : "bg-white border-primary/10 opacity-60 hover:opacity-100"
                   }`}
                 >
-                  Argue FOR
-                </div>
-              </button>
-              <button
-                onClick={() => setStance("against")}
-                className={`group rounded-2xl px-3 py-4 border-2 transition-all duration-200 active:scale-95 ${
-                  stance === "against"
-                    ? "bg-rose-50 border-rose-400 shadow-md scale-[1.02]"
-                    : "bg-white border-[#1C1B29]/10 opacity-60 hover:opacity-100"
-                }`}
-              >
-                <div className="text-xl mb-1">🔴</div>
-                <div
-                  className={`text-sm font-semibold ${
-                    stance === "against" ? "text-rose-700" : "text-[#1C1B29]/70"
+                  <span className="text-lg">🟢</span>
+                  <span
+                    className={`text-sm font-semibold ${
+                      stance === "for" ? "text-primary" : "text-primary/70"
+                    }`}
+                  >
+                    Argue FOR
+                  </span>
+                </button>
+                <button
+                  onClick={() => setStance("against")}
+                  className={`flex-1 rounded-2xl px-3 py-3.5 border-2 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-light/20 flex items-center justify-center gap-2 ${
+                    stance === "against"
+                      ? "bg-accent/10 border-accent shadow-md scale-[1.02]"
+                      : "bg-white border-primary/10 opacity-60 hover:opacity-100"
                   }`}
                 >
-                  Argue AGAINST
-                </div>
-              </button>
+                  <span className="text-lg">🔴</span>
+                  <span
+                    className={`text-sm font-semibold ${
+                      stance === "against" ? "text-accent" : "text-primary/70"
+                    }`}
+                  >
+                    Argue AGAINST
+                  </span>
+                </button>
+              </div>
             </div>
-          </div>
 
-          {/* Difficulty selector */}
-          <div className="space-y-2">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#1C1B29]/40">
-              3 · Opponent difficulty
-            </label>
-            <div className="flex gap-3">
-              <button
-                onClick={() => setDifficulty("gentle")}
-                className={`flex-1 rounded-2xl px-3 py-3 border-2 transition-all duration-200 active:scale-95 ${
-                  difficulty === "gentle"
-                    ? "bg-amber-50 border-amber-300 text-amber-700 font-semibold shadow-sm"
-                    : "bg-white border-[#1C1B29]/10 text-[#1C1B29]/50 hover:border-[#1C1B29]/25"
-                }`}
-              >
-                🤝 Gentle
-              </button>
-              <button
-                onClick={() => setDifficulty("ruthless")}
-                className={`flex-1 rounded-2xl px-3 py-3 border-2 transition-all duration-200 active:scale-95 ${
-                  difficulty === "ruthless"
-                    ? "bg-red-50 border-red-300 text-red-700 font-semibold shadow-sm"
-                    : "bg-white border-[#1C1B29]/10 text-[#1C1B29]/50 hover:border-[#1C1B29]/25"
-                }`}
-              >
-                🔥 Ruthless
-              </button>
+            {/* Difficulty */}
+            <div className="space-y-2">
+              <label className="label-field">
+                3 · Opponent difficulty
+              </label>
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setDifficulty("gentle")}
+                  className={`flex-1 rounded-2xl px-3 py-3.5 border-2 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-light/20 ${
+                    difficulty === "gentle"
+                      ? "bg-highlight/15 border-highlight text-primary font-semibold shadow-sm"
+                      : "bg-white border-primary/10 text-primary/50 hover:border-primary/25"
+                  }`}
+                >
+                  🤝 Gentle
+                </button>
+                <button
+                  onClick={() => setDifficulty("ruthless")}
+                  className={`flex-1 rounded-2xl px-3 py-3.5 border-2 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-light/20 ${
+                    difficulty === "ruthless"
+                      ? "bg-accent/10 border-accent text-accent font-semibold shadow-sm"
+                      : "bg-white border-primary/10 text-primary/50 hover:border-primary/25"
+                  }`}
+                >
+                  🔥 Ruthless
+                </button>
+              </div>
             </div>
-          </div>
 
-          {/* Live summary */}
-          <div
-            className={`text-center text-xs sm:text-sm text-[#1C1B29]/60 transition-opacity duration-300 ${
-              canStart ? "opacity-100" : "opacity-0 h-0 overflow-hidden"
-            }`}
-          >
-            You&apos;ll argue{" "}
-              <span className="font-semibold">
+            {/* Live summary */}
+            <div
+              className={`text-center text-xs sm:text-sm text-primary/50 transition-all duration-300 ${
+                canStart ? "opacity-100" : "opacity-0 h-0 overflow-hidden"
+              }`}
+            >
+              You&apos;ll argue{" "}
+              <span className="font-semibold text-primary">
                 {stance === "for" ? "FOR" : "AGAINST"}
               </span>{" "}
               &ldquo;{trimmedTopic}&rdquo; against a{" "}
-            <span className="font-semibold">
-              {difficulty === "gentle" ? "Gentle" : "Ruthless"}
-            </span>{" "}
-            opponent.
+              <span className="font-semibold text-primary">
+                {difficulty === "gentle" ? "Gentle" : "Ruthless"}
+              </span>{" "}
+              opponent.
+            </div>
+
+            {/* Start button */}
+            <button
+              onClick={handleStart}
+              disabled={!canStart}
+              className={`w-full rounded-2xl py-3.5 text-base font-semibold tracking-wide transition-all duration-200
+                          active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/20 ${
+                            canStart
+                              ? "btn-primary"
+                              : "bg-primary/15 text-white/30 cursor-not-allowed rounded-2xl"
+                          }`}
+            >
+              {canStart ? "Start Debate →" : "Pick a topic and stance to begin"}
+            </button>
           </div>
         </div>
-
-        {/* Start button */}
-        <button
-          onClick={handleStart}
-          disabled={!canStart}
-          className={`w-full rounded-2xl py-4 text-base font-semibold tracking-wide transition-all duration-200
-                      active:scale-95 ${
-                        canStart
-                          ? "bg-[#1C1B29] text-white shadow-lg shadow-black/20 hover:bg-[#2a2940] hover:-translate-y-0.5"
-                          : "bg-white/30 text-white/40 cursor-not-allowed"
-                      }`}
-        >
-          {canStart ? "Start Debate →" : "Pick a topic and stance to begin"}
-        </button>
       </div>
     </main>
   );
